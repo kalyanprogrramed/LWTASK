@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Project Dashboard</title>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAY4e5M84UjHwLQNksAieYg-sqePUYCIBs&libraries=places,routes&callback=initMaps"></script>
+<link rel="stylesheet" href="ml.css">
+<script src="ml.js"></script>    
+</head>
+
+<body>
+    <header class="dashboard-header">
+        <h1>JS Project Dashboard</h1>
+        <p>An interactive showcase of browser APIs and JavaScript functionality.</p>
+    </header>
+
+    <main class="dashboard-grid">
+
+        <div class="module">
+            <div class="module-content">
+                <div class="module-header">
+                    <h2 class="title">Take Photo & Send Email</h2>
+                    <p class="description">Use the webcam to snap a picture and email it using EmailJS.</p>
+                </div>
+                <div class="module-body">
+                    <div class="media-container">
+                        <video id="video-feed" autoplay playsinline style="display:none;"></video>
+                        <img id="captured-photo" style="display:none;" alt="Your Photo">
+                    </div>
+                    <canvas id="photo-canvas" style="display:none;"></canvas>
+                    <button id="start-camera-btn" class="action-button">Start Camera</button>
+                    <button id="take-photo-btn" class="action-button" disabled>Take Photo</button>
+                    <input id="email-input" type="email" class="text-input" placeholder="Recipient's Email Address" disabled/>
+                    <button id="send-email-btn" class="action-button" disabled>Send Photo via Email</button>
+                </div>
+                <div id="photo-output" class="output-area">Status will appear here.</div>
+            </div>
+        </div>
+
+        <div class="module">
+            <div class="module-content">
+                 <div class="module-header">
+                    <h2 class="title">Record & Send Video</h2>
+                    <p class="description">Record a short video clip and send it as an email attachment.</p>
+                </div>
+                <div class="module-body">
+                    <div class="media-container">
+                        <video id="video-record-feed" autoplay playsinline></video>
+                    </div>
+                    <button id="start-recording-btn" class="action-button">Start Recording</button>
+                    <button id="stop-recording-btn" class="action-button" disabled>Stop Recording</button>
+                    <input id="video-email-input" type="email" class="text-input" placeholder="Recipient's Email Address" disabled/>
+                    <button id="send-video-btn" class="action-button" disabled>Send Video via Email</button>
+                </div>
+                <div id="video-output" class="output-area">Status will appear here. <span class="warning-text">Note: Only works for very short clips due to email size limits.</span></div>
+            </div>
+        </div>
+        
+        <div class="module">
+             <div class="module-content">
+                <div class="module-header">
+                    <h2 class="title">IP & Geo Location</h2>
+                    <p class="description">Fetch your public IP address and current geographic coordinates.</p>
+                </div>
+                <div class="module-body">
+                    <button id="get-ip-btn" class="action-button">Get IP Address & Location</button>
+                    <button id="get-geo-btn" class="action-button">Get Live Coordinates</button>
+                </div>
+                <div id="location-output" class="output-area">Results will appear here.</div>
+            </div>
+        </div>
+        
+        <div class="module">
+             <div class="module-content">
+                <div class="module-header">
+                    <h2 class="title">Messaging</h2>
+                    <p class="description">Initiate WhatsApp messages or attempt to send an SMS directly.</p>
+                </div>
+                <div class="module-body">
+                    <input id="whatsapp-number" type="tel" class="text-input" placeholder="WhatsApp Number (e.g. 91...)" />
+                    <input id="whatsapp-msg" type="text" class="text-input" placeholder="WhatsApp Message" />
+                    <button id="send-whatsapp-btn" class="action-button">Send WhatsApp</button>
+                    <hr style="border-color: #363636; width: 100%;">
+                    <input id="sms-to" type="tel" class="text-input" placeholder="SMS To: (e.g. +91...)" />
+                    <input id="sms-from" type="tel" class="text-input" placeholder="Your Twilio Number" />
+                    <input id="sms-msg" type="text" class="text-input" placeholder="SMS Message" />
+                    <button id="send-sms-btn" class="action-button">Attempt to Send SMS (Insecure)</button>
+                </div>
+                <div id="messaging-output" class="output-area">Status will appear here. <span class="warning-text">Warning: Do not use the SMS function on a public site.</span></div>
+            </div>
+        </div>
+
+        <div class="module">
+             <div class="module-content">
+                <div class="module-header">
+                    <h2 class="title">Live Location on Map</h2>
+                    <p class="description">See your real-time location on Google Maps.</p>
+                </div>
+                <div class="module-body">
+                    <div class="media-container">
+                       <div id="live-map" class="map"></div>
+                    </div>
+                </div>
+                <div id="live-map-output" class="output-area">Map will initialize after you grant location permission.</div>
+            </div>
+        </div>
+
+        <div class="module">
+             <div class="module-content">
+                <div class="module-header">
+                    <h2 class="title">Streamlit Dashboard</h2>
+                    <p class="description">Manubased</p>
+                </div>
+                <div class="output-area">
+                    <button class="open-button" onclick="openNewTab()">Open Website</button>
+                    <br><br>
+                    Services like Gmail and Instagram require a secure server to handle the OAuth 2.0 login process and protect user data. It cannot be done securely in a single front-end file.
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+
+</body>
+</html>
